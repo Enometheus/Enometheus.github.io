@@ -1,0 +1,806 @@
+<title>Enes Kuru</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<style>
+  :root {
+    --paper:   #e8ebe4;
+    --surface: #f6f8f3;
+    --sunk:    #dee2d7;
+    --ink:     #161a12;
+    --muted:   #5a6153;
+    --rule:    #c9cfbe;
+    --accent:  #1c6b45;
+    --signal:  #a1521a;
+    --shadow:  0 1px 0 rgba(22,26,18,.05);
+
+    --f-display: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+    --f-body: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+    --f-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+    --measure: 66ch;
+    --pad: clamp(1.25rem, 4vw, 3.5rem);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper:   #13160f;
+      --surface: #1a1e15;
+      --sunk:    #0d100a;
+      --ink:     #e7ebdf;
+      --muted:   #969e8b;
+      --rule:    #2d3326;
+      --accent:  #6bd99e;
+      --signal:  #e0954a;
+      --shadow:  0 1px 0 rgba(0,0,0,.4);
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper:   #13160f;
+    --surface: #1a1e15;
+    --sunk:    #0d100a;
+    --ink:     #e7ebdf;
+    --muted:   #969e8b;
+    --rule:    #2d3326;
+    --accent:  #6bd99e;
+    --signal:  #e0954a;
+    --shadow:  0 1px 0 rgba(0,0,0,.4);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--f-body);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 var(--pad); }
+
+  /* ---------- shared spec-sheet grid ---------- */
+  .spec {
+    display: grid;
+    grid-template-columns: 180px minmax(0, 1fr);
+    gap: 0 clamp(1.5rem, 4vw, 3.5rem);
+    align-items: start;
+  }
+  @media (max-width: 820px) { .spec { grid-template-columns: 1fr; gap: .5rem; } }
+
+  .field {
+    font-family: var(--f-mono);
+    font-size: .7rem;
+    font-weight: 500;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding-top: .35rem;
+  }
+
+  .body-col { max-width: var(--measure); }
+  .body-col > * + * { margin-top: 1rem; }
+  p { margin: 0; }
+  a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px;
+  }
+  strong { font-weight: 600; }
+  em { color: var(--muted); }
+
+  /* ---------- masthead ---------- */
+  header.mast { padding: clamp(3rem, 9vw, 6.5rem) 0 clamp(2rem, 5vw, 3.5rem); }
+  h1 {
+    font-family: var(--f-display);
+    font-weight: 700;
+    font-size: clamp(2.6rem, 8vw, 5rem);
+    line-height: .95;
+    letter-spacing: -.03em;
+    margin: 0;
+    text-wrap: balance;
+  }
+  .role {
+    font-family: var(--f-mono);
+    font-size: .78rem;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 1rem 0 0;
+  }
+  .thesis {
+    font-size: clamp(1.05rem, 2.2vw, 1.3rem);
+    line-height: 1.5;
+    max-width: 44ch;
+    margin: 1.75rem 0 0;
+    text-wrap: pretty;
+  }
+
+  /* ---------- readout (the one animated moment) ---------- */
+  .readout {
+    margin-top: 2.75rem;
+    display: inline-flex;
+    align-items: baseline;
+    gap: .7rem;
+    padding: 1rem 1.35rem;
+    background: var(--sunk);
+    border: 1px solid var(--rule);
+    font-family: var(--f-mono);
+    font-variant-numeric: tabular-nums;
+    flex-wrap: wrap;
+  }
+  .readout .chips { font-size: 1.6rem; font-weight: 600; }
+  .readout .times { font-size: 1.1rem; color: var(--muted); }
+  .readout .mult  { font-size: 1.6rem; font-weight: 600; color: var(--signal); }
+  .readout .eq    { font-size: 1.1rem; color: var(--muted); padding: 0 .3rem; }
+  .readout .total { font-size: 1.6rem; font-weight: 600; color: var(--accent); }
+  .readout .cap {
+    flex-basis: 100%;
+    font-size: .68rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: .45rem;
+  }
+
+  .contact-bar {
+    margin-top: 2.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem 1.5rem;
+    font-family: var(--f-mono);
+    font-size: .82rem;
+  }
+
+  /* ---------- sections ---------- */
+  section { padding: clamp(2.5rem, 6vw, 4.5rem) 0; border-top: 1px solid var(--rule); }
+  .sec-label {
+    font-family: var(--f-mono);
+    font-size: .7rem;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 2rem;
+  }
+
+  h2 {
+    font-family: var(--f-display);
+    font-weight: 600;
+    font-size: clamp(1.8rem, 4.5vw, 2.9rem);
+    line-height: 1.02;
+    letter-spacing: -.022em;
+    margin: 0;
+    text-wrap: balance;
+  }
+  .subtitle { font-size: 1.05rem; color: var(--muted); margin-top: .6rem; max-width: 46ch; }
+
+  h3 {
+    font-family: var(--f-display);
+    font-weight: 600;
+    font-size: 1.2rem;
+    letter-spacing: -.01em;
+    margin: 0 0 .5rem;
+  }
+
+  /* project meta table */
+  .meta {
+    margin-top: 1.75rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+  }
+  .meta div { background: var(--surface); padding: .8rem .9rem; }
+  .meta dt {
+    font-family: var(--f-mono);
+    font-size: .65rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 .3rem;
+  }
+  .meta dd { margin: 0; font-size: .92rem; font-weight: 500; }
+
+  /* numbered stages: this IS a sequence, so it is numbered */
+  .stage { padding-top: 2.5rem; }
+  .stage .field span.n {
+    display: block;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: 0;
+    margin-bottom: .1rem;
+  }
+
+  figure { margin: 1.75rem 0 0; }
+  figure img, figure video {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--rule);
+    background: var(--sunk);
+  }
+  figcaption {
+    font-family: var(--f-mono);
+    font-size: .72rem;
+    line-height: 1.5;
+    color: var(--muted);
+    margin-top: .6rem;
+  }
+  .wide { max-width: none; }
+
+  /* code */
+  pre {
+    margin: 0;
+    padding: 1rem 1.1rem;
+    background: var(--sunk);
+    border: 1px solid var(--rule);
+    overflow-x: auto;
+    font-family: var(--f-mono);
+    font-size: .78rem;
+    line-height: 1.65;
+    tab-size: 2;
+  }
+  code { font-family: var(--f-mono); font-size: .88em; }
+  p code, li code { background: var(--sunk); padding: .1em .35em; border-radius: 2px; }
+  .cmt { color: var(--muted); }
+  .kw  { color: var(--signal); }
+  .str { color: var(--accent); }
+
+  /* data table */
+  .tbl-scroll { overflow-x: auto; border: 1px solid var(--rule); }
+  table { border-collapse: collapse; width: 100%; font-size: .82rem; }
+  th, td {
+    text-align: left;
+    padding: .55rem .8rem;
+    border-bottom: 1px solid var(--rule);
+    white-space: nowrap;
+  }
+  th {
+    font-family: var(--f-mono);
+    font-size: .65rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    background: var(--surface);
+  }
+  td { font-variant-numeric: tabular-nums; }
+  td.mono { font-family: var(--f-mono); font-size: .78rem; }
+  tbody tr:last-child td { border-bottom: none; }
+
+  ul.tight { margin: 0; padding-left: 1.15rem; }
+  ul.tight li + li { margin-top: .5rem; }
+
+  /* boss list — behaviour + what it attacks */
+  .bosses { display: grid; gap: 1px; background: var(--rule); border: 1px solid var(--rule); margin-top: 1rem; }
+  .bosses > div { background: var(--surface); padding: .85rem 1rem; }
+  .bosses b { display: block; font-weight: 600; font-size: .95rem; }
+  .bosses span { font-size: .85rem; color: var(--muted); }
+
+  .callout {
+    border-left: 2px solid var(--signal);
+    padding: .15rem 0 .15rem 1.1rem;
+  }
+
+  footer { border-top: 1px solid var(--rule); padding: 3rem 0 4rem; }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+  }
+</style>
+
+<div class="wrap">
+
+  <header class="mast">
+    <h1>Enes Kuru</h1>
+    <p class="role">Technical Game Designer</p>
+    <p class="thesis">
+      I design game systems, build them, instrument them, and rebalance them from
+      what the data says. Two projects below, taken apart to the decisions.
+    </p>
+
+    <div class="readout" aria-label="Score readout: 400 chips times 8 multiplier equals 3200">
+      <span class="chips" id="chips">400</span>
+      <span class="times">&times;</span>
+      <span class="mult" id="mult">8</span>
+      <span class="eq">=</span>
+      <span class="total" id="total">3200</span>
+      <span class="cap">Outer Space &mdash; chips &times; mult, read straight off the cockpit panel</span>
+    </div>
+
+    <div class="contact-bar">
+      <a href="mailto:eneskuru6161@gmail.com">eneskuru6161@gmail.com</a>
+      <a href="https://www.linkedin.com/in/enes-kuru-a81054414/">LinkedIn</a>
+      <a href="https://enometh-studio.itch.io">itch.io</a>
+      <span>Eski&#351;ehir, T&uuml;rkiye &mdash; remote</span>
+    </div>
+  </header>
+
+  <!-- ============ OUTER SPACE ============ -->
+  <section>
+    <p class="sec-label">Case study 01</p>
+    <div class="spec">
+      <div class="field">Project</div>
+      <div>
+        <h2>Outer Space</h2>
+        <p class="subtitle">
+          A real-time roguelike where the deckbuilding happens with the clock stopped.
+        </p>
+
+        <dl class="meta">
+          <div><dt>Role</dt><dd>Solo &mdash; design, code, audio, shaders</dd></div>
+          <div><dt>Engine</dt><dd>Godot 4 / GDScript</dd></div>
+          <div><dt>Team</dt><dd>Me + one illustrator</dd></div>
+          <div><dt>Status</dt><dd>Steam demo upcoming</dd></div>
+        </dl>
+
+        <figure>
+          <video src="outer-space.mp4" controls preload="metadata" poster="os_13.jpg"></video>
+          <figcaption>Gameplay. Line scan resolves left-to-right, chips and multiplier
+            accumulate on the left panel, score lands last.</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="spec stage">
+      <div class="field"><span class="n">01</span>Problem</div>
+      <div class="body-col">
+        <p>
+          Balatro's pleasure is deliberation &mdash; reading your build, ordering your
+          multipliers, deciding what to buy. Tetris's pleasure is pressure. Putting a
+          deckbuilder inside a real-time falling-block game makes those two fight each
+          other: every decision you offer mid-run either stops the clock or gets made
+          badly.
+        </p>
+        <p>
+          The usual fix is to pause the game while the player thinks, which quietly
+          throws away the thing that makes it real-time.
+        </p>
+      </div>
+    </div>
+
+    <div class="spec stage">
+      <div class="field"><span class="n">02</span>Constraint</div>
+      <div class="body-col">
+        <p>
+          Solo project, roughly a year of calendar time with about three months of
+          concentrated work. Everything except illustration is mine, shaders included.
+          That put a hard ceiling on the content plan: 100 items had to be authorable
+          and balanceable by one person, so the architecture had to make adding an item
+          cheap or the number was fiction.
+        </p>
+      </div>
+    </div>
+
+    <div class="spec stage">
+      <div class="field"><span class="n">03</span>Design</div>
+      <div class="body-col">
+        <p>
+          <strong>Separate decision-making from execution.</strong> Every choice &mdash;
+          which jokers to buy, what order to place them in, which block upgrade to take
+          &mdash; happens outside real time, in the market after a boss. The real-time
+          loop carries execution only. Nothing that requires thought is ever asked of the
+          player while a piece is falling.
+        </p>
+        <p>
+          That split produced the mechanic I did not plan for. Since jokers resolve in
+          the order the player arranges them, and since some add to the multiplier while
+          others multiply it, <strong>arrangement order is itself a build decision</strong>.
+          Put the <code>+</code> before the <code>&times;</code> and you get a different number
+          out of the same five items.
+        </p>
+        <p class="callout">
+          Line clears resolve as a scan starting from the top-left rather than all at once,
+          so a big clear pays out as a run of rising numbers instead of a single jump &mdash;
+          fast enough not to break tempo, slow enough to feel like a gamble landing.
+        </p>
+      </div>
+    </div>
+
+    <div class="spec stage">
+      <div class="field"><span class="n">04</span>Implementation</div>
+      <div class="body-col">
+        <p>
+          Every joker is a data row, not a function. Effect, value, condition and argument
+          are declared; a single evaluator resolves the condition at scoring time.
+        </p>
+        <pre><code><span class="cmt"># PlayerData.gd — three of the 100 item definitions</span>
+<span class="str">"kivilcim"</span>: {<span class="str">"tier"</span>: 1, <span class="str">"price"</span>: 50, <span class="str">"etki"</span>: <span class="str">"mult"</span>,
+              <span class="str">"deger"</span>: 1.5, <span class="str">"kosul"</span>: <span class="str">"combo_gte"</span>, <span class="str">"arg"</span>: 2},
+<span class="str">"sev_Z"</span>:    {<span class="str">"tier"</span>: 1, <span class="str">"price"</span>: 50, <span class="str">"etki"</span>: <span class="str">"mult_per"</span>,
+              <span class="str">"deger"</span>: 0.5, <span class="str">"kosul"</span>: <span class="str">"per_shape"</span>, <span class="str">"arg"</span>: <span class="str">"Z"</span>},
+<span class="str">"denge"</span>:    {<span class="str">"tier"</span>: 1, <span class="str">"price"</span>: 50, <span class="str">"etki"</span>: <span class="str">"mult"</span>,
+              <span class="str">"deger"</span>: 2.0, <span class="str">"kosul"</span>: <span class="str">"types_eq"</span>, <span class="str">"arg"</span>: 2},</code></pre>
+
+        <p>
+          The evaluator returns <strong>a count, not a boolean</strong>. That one choice is
+          what keeps the table small: &ldquo;trigger once&rdquo; and &ldquo;trigger once per
+          matching cell&rdquo; are the same code path, separated only by what the condition
+          counts.
+        </p>
+        <pre><code><span class="cmt"># game.gd — how many times does this joker fire?</span>
+<span class="kw">func</span> _joker_amount(jd: Dictionary, ctx: Dictionary) -> <span class="kw">float</span>:
+	<span class="kw">match</span> jd[<span class="str">"kosul"</span>]:
+		<span class="str">"always"</span>:       <span class="kw">return</span> 1.0
+		<span class="str">"combo_gte"</span>:    <span class="kw">return</span> 1.0 <span class="kw">if</span> ctx[<span class="str">"combo"</span>] &gt;= <span class="kw">int</span>(a) <span class="kw">else</span> 0.0
+		<span class="str">"types_eq"</span>:     <span class="kw">return</span> 1.0 <span class="kw">if</span> ctx[<span class="str">"types"</span>] == <span class="kw">int</span>(a) <span class="kw">else</span> 0.0
+		<span class="cmt"># --- these scale by count instead of firing once ---</span>
+		<span class="str">"per_cell"</span>:     <span class="kw">return</span> <span class="kw">float</span>(ctx[<span class="str">"cells"</span>])
+		<span class="str">"per_mineral"</span>:  <span class="kw">return</span> <span class="kw">float</span>(ctx[<span class="str">"minerals"</span>])
+		<span class="str">"per_shape"</span>:    <span class="kw">return</span> <span class="kw">float</span>(ctx[<span class="str">"shapes"</span>].get(a, 0))</code></pre>
+        <p><em>Abbreviated &mdash; the live evaluator resolves 30+ condition types.</em></p>
+
+        <figure>
+          <img src="os_market.jpg" alt="The in-game market screen, listing three jokers for sale with their prices and effect text, plus block upgrade options and a reroll button.">
+          <figcaption>
+            The market, built entirely from that table. The three jokers on offer here are
+            the same three rows shown above &mdash; price, trigger and effect text all read
+            from data. Adding an item means adding a row.
+          </figcaption>
+        </figure>
+
+        <h3>Rarity and price as a designed curve</h3>
+        <div class="tbl-scroll">
+          <table>
+            <thead>
+              <tr><th>Tier</th><th>Count</th><th>Price</th><th>Fully data-driven</th><th>Needs bespoke code</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td>40</td><td>50g</td><td class="mono">36</td><td class="mono">4</td></tr>
+              <tr><td>2</td><td>30</td><td>100g</td><td class="mono">14</td><td class="mono">16</td></tr>
+              <tr><td>3</td><td>20</td><td>150g</td><td class="mono">8</td><td class="mono">12</td></tr>
+              <tr><td>4</td><td>10</td><td>200g</td><td class="mono">4</td><td class="mono">6</td></tr>
+              <tr><td><strong>Total</strong></td><td><strong>100</strong></td><td>&mdash;</td><td class="mono"><strong>62</strong></td><td class="mono"><strong>38</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><em>The rarer the item, the likelier it changes a rule rather than a number
+          &mdash; and rules do not fit in the table. See stage 07.</em></p>
+      </div>
+    </div>
+
+    <div class="spec stage">
+      <div class="field"><span class="n">05</span>Bosses</div>
+      <div class="body-col">
+        <p>
+          Six bosses on a shared event framework &mdash; a <code>BaseBoss</code> class with
+          <code>on_block_locked</code>, <code>on_rotate</code> and <code>on_lines_cleared</code>
+          hooks that each boss overrides. None of them touch the player's health.
+          <strong>They attack what the player knows and what the player can plan.</strong>
+        </p>
+        <div class="bosses">
+          <div><b>Eraser</b><span>Deletes a random placed block every 5 turns. Your board is no longer the board you built.</span></div>
+          <div><b>Spawner</b><span>Inserts a random block every 5 turns, never in the top five rows &mdash; pressure without a cheap kill.</span></div>
+          <div><b>Rotator</b><span>Blocks rotation of your next three pieces every 10 turns. Your plan survives; your execution doesn't.</span></div>
+          <div><b>Pusher</b><span>Adds 1&ndash;3 garbage lines &mdash; nine blocks with a single gap &mdash; after taking enough damage.</span></div>
+          <div><b>Concealer</b><span>Hides the HUD and the next/hold queue. Below 50% of its own health it also locks your abilities.</span></div>
+          <div><b>Metronome</b><span>A shrinking timer that resets on every placement. Stall and you take a garbage line &mdash; it punishes hesitation, not skill.</span></div>
+        </div>
+        <p>
+          The design rule underneath all six: a boss that removes health is a difficulty
+          slider, but a boss that removes <em>information</em> forces a different play
+          pattern. Concealer is the clearest case &mdash; you can still win, you just have
+          to hold the queue in your head.
+        </p>
+      </div>
+    </div>
+
+    <div class="spec stage">
+      <div class="field"><span class="n">06</span>Iteration</div>
+      <div class="body-col">
+        <h3>I rewrote the item system once already</h3>
+        <p>
+          The first version dispatched joker behaviour by calling functions named after
+          the item's string id. It worked, and it got unmaintainable fast: every new joker
+          was a code change, the ordering rules lived in three places, and nothing could
+          be inspected without running the game. The table above is what replaced it.
+        </p>
+
+        <h3>I argued myself out of a mechanic, in writing</h3>
+        <p>
+          I wanted a timer that would drop your combo one step instead of resetting it,
+          because a dry lock wiping the whole combo felt too harsh. Writing the design doc
+          killed the timer half of that idea:
+        </p>
+        <p class="callout">
+          Real-time Tetris already has an implicit timer &mdash; gravity, which runs from
+          0.50s to 0.05s per row and makes placing a piece mandatory. In the early game a
+          generous timer never fires at all; a tight one punishes the player for thinking.
+          Either it is a dead mechanic or it is an anti-skill mechanic.
+        </p>
+        <p>
+          The gradual decay survived, the timer didn't. It ships as an item instead
+          (<em>Fuse Wire &mdash; a dry lock drops your combo one step instead of clearing it</em>),
+          which is where a rule that only some builds want belongs.
+        </p>
+
+        <h3>Balance is measured, not guessed</h3>
+        <p>
+          I wrote a run-simulation script that plays out runs and reports how often each
+          item gets picked and how much value it returns compared with others of the same
+          rarity. Output goes to markdown, then to a charted HTML sheet I read between
+          balance passes. Paper maths and playing sets the hypothesis; the simulation is
+          what tells me the tier-2 item nobody ever buys.
+        </p>
+      </div>
+    </div>
+
+    <div class="spec stage">
+      <div class="field"><span class="n">07</span>What I'd change</div>
+      <div class="body-col">
+        <p>
+          <strong>38 of the 100 items are still flagged <code>ozel</code> &mdash;
+          special.</strong> The declarative table handles anything that adds chips,
+          multiplies, or pays gold. It cannot express &ldquo;rows clear at 9 blocks
+          instead of 10&rdquo; or &ldquo;falling blocks that complete a row chain into
+          another clear&rdquo;, so those 38 still carry bespoke handling elsewhere in the
+          codebase &mdash; and they cluster in the high tiers, which is exactly where I
+          iterate most.
+        </p>
+        <p>
+          The fix isn't more special cases. It's a second vocabulary: rule-modifiers as
+          data the way value-effects already are &mdash; a small set of named hooks
+          (clear threshold, gravity, queue length, shop odds) that an item can declare a
+          value against. That collapses maybe 25 of the 38 and leaves the genuinely
+          one-off ones honest about being one-off.
+        </p>
+        <p>
+          I know the shape of that refactor because I did the first one. That is the
+          argument for it.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ APOCALYPSE FARMER ============ -->
+  <section>
+    <p class="sec-label">Case study 02</p>
+    <div class="spec">
+      <div class="field">Project</div>
+      <div>
+        <h2>Apocalypse Farmer</h2>
+        <p class="subtitle">
+          A farm sim and a survivors game that refuse to take turns.
+        </p>
+
+        <dl class="meta">
+          <div><dt>Role</dt><dd>Design and code</dd></div>
+          <div><dt>Engine</dt><dd>Godot 4 / GDScript</dd></div>
+          <div><dt>Team</dt><dd>Me + one artist</dd></div>
+          <div><dt>Status</dt><dd><a href="https://enometh-studio.itch.io/apocalypse-farmer">Demo playable on itch.io</a></dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <div class="spec stage">
+      <div class="field"><span class="n">01</span>Problem</div>
+      <div class="body-col">
+        <p>
+          Hybrid games usually alternate: you farm, then you fight, then you farm. Each
+          half is a break from the other, and neither gets tense. I wanted the two loops
+          to interfere &mdash; for the farm to be the reason the night is hard.
+        </p>
+      </div>
+    </div>
+
+    <div class="spec stage">
+      <div class="field"><span class="n">02</span>Design</div>
+      <div class="body-col">
+        <p>
+          Day is economy: plant, tend livestock, breed animals, collect milk and eggs,
+          sell produce into generators, solar panels, electric fences and turrets. Night
+          is defence against zombie waves. The player can end the day early, but not
+          extend it.
+        </p>
+        <p>
+          <strong>The loops bleed on purpose.</strong> A bigger farm takes longer to work,
+          so late-game days run into the night and you end up managing the farm while it
+          is being attacked. Growth buys power and costs attention &mdash; the farm is
+          both the win condition and the liability.
+        </p>
+      </div>
+    </div>
+
+    <div class="spec stage">
+      <div class="field"><span class="n">03</span>Implementation</div>
+      <div class="body-col">
+        <h3>Pathfinding used as a design lever</h3>
+        <p>
+          Zombies don't walk at the player, they solve for the cheapest route to them.
+          Every empty tile carries a traversal cost; every fence carries a break cost that
+          differs across the three fence types. The solver weighs walking around against
+          breaking through.
+        </p>
+        <p>
+          The consequence is the part I actually designed for: <strong>a damaged fence is
+          a cheap tile, so it becomes a funnel by itself.</strong> Zombies pour through the
+          weak side and ignore the intact one. Players discover this by being punished for
+          it, then start doing it deliberately &mdash; leaving one panel weak in front of a
+          turret line. No scripted funnel, no aggro markers; the cost field is the design.
+        </p>
+
+        <figure>
+          <img src="af_110.jpg" alt="Top-down view of the farm: a fenced perimeter of tiles surrounding crop plots, a generator, storage and a turret.">
+          <figcaption>
+            In-development build &mdash; systems working, art not started. The fence ring
+            around the plot is the cost field the zombies solve against; each segment
+            carries its own break cost.
+          </figcaption>
+        </figure>
+
+        <h3>Split-screen that only splits when it has to</h3>
+        <p>
+          Local co-op runs on a single shared camera while both players fit on screen, and
+          transitions smoothly into a left/right split as they separate &mdash; left player
+          on the left half. Players get their own weapon and upgrade choices; XP is shared.
+        </p>
+
+        <figure>
+          <img src="af_40.jpg" alt="Split-screen co-op: two separate level-up panels, one per player, each offering three different upgrades.">
+          <figcaption>
+            Both players levelling at once with independent upgrade offers &mdash; shared
+            XP, separate builds. Enemy health, damage and spawn rate are all raised in
+            co-op to pay for the second player.
+          </figcaption>
+        </figure>
+
+        <h3>Content on a data architecture</h3>
+        <p>
+          Nine characters, nine to ten weapons, thirty upgrades, eight enemy types, four
+          bosses, achievements and meta progression &mdash; all registered as Godot
+          Resources and dictionaries rather than code. This is the approach I arrived at
+          the hard way on Outer Space, applied from the start here.
+        </p>
+      </div>
+    </div>
+
+    <div class="spec stage">
+      <div class="field"><span class="n">04</span>Boss telegraphs</div>
+      <div class="body-col">
+        <p>
+          One boss charges shoulder-first. Before it dashes it stops moving and draws its
+          dash line on the ground in red. You can dodge it, or step into it and knock it
+          back.
+        </p>
+        <p>
+          Fighting a boss usually pays better out in the field than at home &mdash; but if
+          your turrets are badly placed, the farm takes damage while you're away. Place
+          them well and the correct play inverts: kite the boss into your own turret line.
+          Same encounter, opposite answer, decided by a build choice made an hour earlier.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STUDIO + SHIPPED ============ -->
+  <section>
+    <p class="sec-label">Studio &amp; shipped</p>
+
+    <div class="spec">
+      <div class="field">2024&ndash;25</div>
+      <div class="body-col">
+        <h3>Hellstorm: Reign &mdash; Game Designer, Vortex Games Studios</h3>
+        <p>
+          Six months, remote, in a team of twenty. I owned combat design, and also worked
+          on soft currency, level design and the general economy.
+        </p>
+        <p>
+          The project was cancelled before release when its investor withdrew. The
+          <a href="https://store.steampowered.com/app/2364700/Hellstorm_Reign/">Steam demo page</a>
+          is still up. I left the documentation behind with the studio, so I
+          can talk through the decisions but I can't show the tables &mdash; I'd rather say
+          that than dress up what I can't evidence.
+        </p>
+      </div>
+    </div>
+
+    <div class="spec" style="margin-top:2.5rem">
+      <div class="field">Game jam</div>
+      <div class="body-col">
+        <h3><a href="https://enometh-studio.itch.io/wolf-in-sheeps-skin">Wolf In Sheep's Skin</a>
+          &mdash; &Uuml;NOG Ankara Game Jam 2026</h3>
+        <p>
+          A social-deduction sim built to a jam deadline. You play the mother sheep
+          trying to work out which of your lambs is the wolf, and you can sacrifice your
+          own to save the flock &mdash; the jam-scale version of a mechanic I like:
+          making the player pay for information.
+        </p>
+      </div>
+    </div>
+
+    <div class="spec" style="margin-top:2.5rem">
+      <div class="field">Shipped</div>
+      <div class="body-col">
+        <h3><a href="https://play.google.com/store/apps/details?id=com.enomethstudio.cubeclimb">Cube Climb</a> &mdash; Google Play</h3>
+        <p>
+          Hyper-casual mobile, solo across development, art, music and release. I ran the
+          full Google Play track including a 14-day closed beta with a 12-person test
+          group, through to publication. It is a small game; it is also the one that
+          taught me what shipping actually costs.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HOW I WORK ============ -->
+  <section>
+    <p class="sec-label">How I work</p>
+    <div class="spec">
+      <div class="field">Method</div>
+      <div class="body-col">
+        <p>
+          I design on paper and in documents first. The Outer Space design set runs to
+          eight documents &mdash; a score-engine analysis with every formula traced to the
+          source line that implements it, a combo critique with the maths, a distribution
+          matrix for all 100 items, a price curve. It exists because I think better in
+          writing, and because it is the only way I catch my own bad ideas before they
+          cost a week.
+        </p>
+        <p>
+          <strong>I use AI as an implementation accelerator, and I'd rather say so
+          plainly.</strong> The architecture, the systems and the design calls are mine;
+          Claude helps me get them into code faster than I would alone, and helped me
+          build the balance simulation. Nothing in this portfolio is a black box to me
+          &mdash; ask me about any system here and I'll walk you through why it is shaped
+          that way, including the parts I got wrong first.
+        </p>
+        <p>
+          I'm strongest in Godot and GDScript, at production level. I've used Unity and
+          Unreal but I won't claim more than familiarity with them.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="spec">
+      <div class="field">Contact</div>
+      <div class="body-col">
+        <h3>Looking for technical design and systems design work</h3>
+        <p>Remote. Junior to mid level.</p>
+        <p><a href="mailto:eneskuru6161@gmail.com">eneskuru6161@gmail.com</a><br>
+        <a href="https://www.linkedin.com/in/enes-kuru-a81054414/">linkedin.com/in/enes-kuru</a><br>
+        <a href="https://enometh-studio.itch.io">enometh-studio.itch.io</a></p>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script>
+  // One animated moment: the score readout resolves the way it does in game —
+  // chips settle, then the multiplier, then the total.
+  (function () {
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) return;
+
+    var el = { chips: document.getElementById("chips"),
+               mult:  document.getElementById("mult"),
+               total: document.getElementById("total") };
+    if (!el.chips || !el.mult || !el.total) return;
+
+    function count(node, to, ms, done) {
+      var start = null, from = 0;
+      function step(t) {
+        if (start === null) start = t;
+        var p = Math.min((t - start) / ms, 1);
+        var eased = 1 - Math.pow(1 - p, 3);
+        node.textContent = Math.round(from + (to - from) * eased);
+        if (p < 1) requestAnimationFrame(step);
+        else if (done) done();
+      }
+      requestAnimationFrame(step);
+    }
+
+    el.chips.textContent = "0";
+    el.mult.textContent = "0";
+    el.total.textContent = "0";
+
+    count(el.chips, 400, 450, function () {
+      count(el.mult, 8, 300, function () {
+        count(el.total, 3200, 600);
+      });
+    });
+  })();
+</script>
