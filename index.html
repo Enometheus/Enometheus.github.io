@@ -286,6 +286,31 @@
 
   footer { border-top: 1px solid var(--rule); padding: 3rem 0 4rem; }
 
+  /* PDF / baski: kirilmalari kontrol et, video yerine poster goster */
+  @media print {
+    :root {
+      --paper: #fff; --surface: #fff; --sunk: #f2f4ef;
+      --ink: #111; --muted: #555; --rule: #bbb;
+      --accent: #14543a; --signal: #8a4413;
+    }
+    body { font-size: 10.5pt; }
+    .wrap { max-width: none; padding: 0; }
+    section { padding: 1.2rem 0; break-inside: auto; }
+    .spec { grid-template-columns: 150px minmax(0, 1fr); }
+    .stage { padding-top: 1.1rem; break-inside: avoid; }
+    figure, pre, .tbl-scroll, .bosses, .meta, .readout { break-inside: avoid; }
+    h1, h2, h3 { break-after: avoid; }
+    h2 { break-before: page; }
+    header.mast h1 { break-before: auto; }
+    figure video { display: none; }
+    figure video + figcaption::before {
+      content: "Gameplay video: enometheus.github.io — ";
+      color: var(--muted);
+    }
+    a { color: var(--ink); text-decoration: none; }
+    .contact-bar a::after { content: " (" attr(href) ")"; font-size: .8em; color: var(--muted); }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     * { animation-duration: .001ms !important; transition-duration: .001ms !important; }
   }
