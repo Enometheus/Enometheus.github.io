@@ -68,7 +68,7 @@
     gap: 0 clamp(1.5rem, 4vw, 3.5rem);
     align-items: start;
   }
-  @media (max-width: 820px) { .spec { grid-template-columns: 1fr; gap: .5rem; } }
+  @media (max-width: 820px) { .spec { grid-template-columns: minmax(0, 1fr); gap: .5rem; } }
 
   .field {
     font-family: var(--f-mono);
@@ -80,7 +80,7 @@
     padding-top: .35rem;
   }
 
-  .body-col { max-width: var(--measure); }
+  .body-col { max-width: min(var(--measure), 100%); }
   .body-col > * + * { margin-top: 1rem; }
   p { margin: 0; }
   a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
@@ -112,7 +112,7 @@
   .thesis {
     font-size: clamp(1.05rem, 2.2vw, 1.3rem);
     line-height: 1.5;
-    max-width: 44ch;
+    max-width: min(44ch, 100%);
     margin: 1.75rem 0 0;
     text-wrap: pretty;
   }
@@ -173,7 +173,7 @@
     margin: 0;
     text-wrap: balance;
   }
-  .subtitle { font-size: 1.05rem; color: var(--muted); margin-top: .6rem; max-width: 46ch; }
+  .subtitle { font-size: 1.05rem; color: var(--muted); margin-top: .6rem; max-width: min(46ch, 100%); }
 
   h3 {
     font-family: var(--f-display);
