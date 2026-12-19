@@ -175,6 +175,13 @@
   }
   .subtitle { font-size: 1.05rem; color: var(--muted); margin-top: .6rem; max-width: min(46ch, 100%); }
 
+  .cta {
+    display: inline-block; margin-top: 1rem; padding: .6rem 1.1rem;
+    background: var(--accent); color: var(--paper); font-weight: 600;
+    text-decoration: none; border-radius: 3px;
+  }
+  .cta:hover { filter: brightness(1.1); }
+
   h3 {
     font-family: var(--f-display);
     font-weight: 600;
@@ -589,6 +596,11 @@
         <p class="subtitle">
           A farm sim and a survivors game that refuse to take turns.
         </p>
+        <p class="subtitle">
+          Farm by day, hold the fence by night. Top-down zombie survival for 1-2 players
+          (split screen, LAN, online), made solo in Godot.
+        </p>
+        <a class="cta" href="https://enometh-studio.itch.io/apocalypse-farmer">Play the demo on itch.io</a>
 
         <dl class="meta">
           <div><dt>Role</dt><dd>Design and code</dd></div>
